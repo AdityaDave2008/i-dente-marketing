@@ -1,88 +1,935 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Odontiv - Dental Inventory & Procedure Management</title>
-    <style>
-        * { box-sizing: border-box; }
-        body { 
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; 
-            line-height: 1.6; 
-            color: #333; 
-            max-width: 700px; 
-            margin: 0 auto; 
-            padding: 40px 24px; 
-        }
-        h1 { 
-            font-size: 2rem; 
-            margin-bottom: 8px; 
-            color: #1a1a1a; 
-        }
-        h2 { 
-            font-size: 1.25rem; 
-            margin-top: 32px; 
-            margin-bottom: 12px; 
-            color: #1a1a1a; 
-        }
-        p { margin: 0 0 12px; }
-        ul { margin: 0 0 16px; padding-left: 24px; }
-        li { margin-bottom: 6px; }
-        .tagline { color: #666; font-size: 1.1rem; margin-bottom: 32px; }
-        .support-box { 
-            margin-top: 48px; 
-            padding: 24px; 
-            background: #f5f5f5; 
-            border-radius: 12px; 
-            text-align: center; 
-        }
-        .support-box a { 
-            color: #007AFF; 
-            text-decoration: none; 
-            font-weight: 600; 
-        }
-        .support-box a:hover { text-decoration: underline; }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Odontiv | Dental Inventory & Procedure Management</title>
+  <meta name="description" content="Odontiv helps dental practices manage inventory, track procedures, monitor expenses, and plan supply orders in one place." />
+  <style>
+    :root {
+      --bg: #f6f9fc;
+      --surface: #ffffff;
+      --surface-2: #eef4fb;
+      --text: #102033;
+      --muted: #5c6b7a;
+      --line: #dbe5ef;
+      --primary: #1f6feb;
+      --primary-dark: #174ea6;
+      --accent: #0f9d8a;
+      --shadow: 0 18px 45px rgba(16, 32, 51, 0.08);
+      --radius-lg: 24px;
+      --radius-md: 18px;
+      --radius-sm: 12px;
+      --max: 1180px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: linear-gradient(180deg, #f9fbfe 0%, #f3f7fb 100%);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      width: min(100% - 32px, var(--max));
+      margin: 0 auto;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(16px);
+      background: rgba(249, 251, 254, 0.82);
+      border-bottom: 1px solid rgba(219, 229, 239, 0.7);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      min-height: 74px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      font-size: 1.1rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      color: white;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      box-shadow: 0 10px 30px rgba(31, 111, 235, 0.22);
+      font-weight: 800;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 18px;
+      border-radius: 999px;
+      background: var(--text);
+      color: white;
+      font-weight: 700;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .nav-cta:hover,
+    .button:hover,
+    .button-secondary:hover,
+    .footer-link:hover {
+      transform: translateY(-1px);
+      opacity: 0.95;
+    }
+
+    .hero {
+      padding: 72px 0 42px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(31, 111, 235, 0.08);
+      color: var(--primary-dark);
+      font-size: 0.92rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(2.5rem, 5vw, 4.6rem);
+      line-height: 1.02;
+      letter-spacing: -0.05em;
+      max-width: 11ch;
+    }
+
+    .hero p {
+      margin: 18px 0 0;
+      font-size: 1.1rem;
+      color: var(--muted);
+      max-width: 58ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 28px;
+    }
+
+    .button,
+    .button-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 50px;
+      padding: 0 20px;
+      border-radius: 999px;
+      font-weight: 700;
+      transition: transform 0.2s ease, opacity 0.2s ease, border-color 0.2s ease;
+    }
+
+    .button {
+      background: linear-gradient(135deg, var(--primary), #3a86ff);
+      color: white;
+      box-shadow: 0 16px 35px rgba(31, 111, 235, 0.18);
+    }
+
+    .button-secondary {
+      background: white;
+      border: 1px solid var(--line);
+      color: var(--text);
+    }
+
+    .hero-points {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 28px;
+    }
+
+    .hero-point {
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(219, 229, 239, 0.9);
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-point strong {
+      display: block;
+      font-size: 1.25rem;
+      margin-bottom: 6px;
+    }
+
+    .hero-point span {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .app-preview {
+      position: relative;
+      padding: 22px;
+      border-radius: 32px;
+      background: linear-gradient(180deg, #ffffff 0%, #f3f7fb 100%);
+      border: 1px solid rgba(219, 229, 239, 0.95);
+      box-shadow: 0 28px 80px rgba(16, 32, 51, 0.1);
+      overflow: hidden;
+    }
+
+    .app-preview::before {
+      content: "";
+      position: absolute;
+      inset: auto -60px -80px auto;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(15, 157, 138, 0.18), transparent 70%);
+    }
+
+    .screen {
+      position: relative;
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .screen-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .screen-title {
+      font-weight: 800;
+      font-size: 1.06rem;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--primary-dark);
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .stat-card {
+      background: var(--surface-2);
+      border-radius: 18px;
+      padding: 16px;
+      border: 1px solid #e1e9f2;
+    }
+
+    .stat-card small {
+      display: block;
+      color: var(--muted);
+      font-size: 0.84rem;
+      margin-bottom: 8px;
+    }
+
+    .stat-card strong {
+      font-size: 1.25rem;
+      letter-spacing: -0.03em;
+    }
+
+    .usage-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .usage-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      background: #fcfdff;
+    }
+
+    .usage-item div:first-child {
+      font-weight: 700;
+    }
+
+    .usage-item small {
+      display: block;
+      color: var(--muted);
+      font-size: 0.84rem;
+      font-weight: 500;
+      margin-top: 3px;
+    }
+
+    .usage-item span {
+      color: var(--primary-dark);
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .floating-card {
+      position: absolute;
+      right: 18px;
+      bottom: 18px;
+      width: min(280px, calc(100% - 36px));
+      background: rgba(16, 32, 51, 0.94);
+      color: white;
+      padding: 18px;
+      border-radius: 20px;
+      box-shadow: 0 24px 60px rgba(16, 32, 51, 0.25);
+    }
+
+    .floating-card small {
+      display: block;
+      opacity: 0.72;
+      margin-bottom: 7px;
+      font-size: 0.84rem;
+    }
+
+    .floating-card strong {
+      display: block;
+      font-size: 1.45rem;
+      margin-bottom: 6px;
+      letter-spacing: -0.04em;
+    }
+
+    section {
+      padding: 40px 0;
+    }
+
+    .section-head {
+      max-width: 720px;
+      margin-bottom: 26px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: clamp(1.85rem, 4vw, 3rem);
+      line-height: 1.08;
+      letter-spacing: -0.04em;
+    }
+
+    .section-head p {
+      margin: 14px 0 0;
+      color: var(--muted);
+      font-size: 1.02rem;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .feature-card,
+    .step,
+    .audience-card,
+    .quote,
+    .cta-box {
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(219, 229, 239, 0.95);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+    }
+
+    .feature-card {
+      padding: 22px;
+    }
+
+    .icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, rgba(31, 111, 235, 0.14), rgba(15, 157, 138, 0.14));
+      color: var(--primary-dark);
+      font-size: 1.2rem;
+      margin-bottom: 16px;
+    }
+
+    .feature-card h3,
+    .audience-card h3,
+    .quote h3,
+    .step h3 {
+      margin: 0 0 10px;
+      font-size: 1.18rem;
+      letter-spacing: -0.02em;
+    }
+
+    .feature-card p,
+    .audience-card p,
+    .quote p,
+    .step p,
+    .cta-box p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .feature-list {
+      margin: 14px 0 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 10px;
+    }
+
+    .feature-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      color: var(--text);
+      font-size: 0.96rem;
+    }
+
+    .feature-list li::before {
+      content: "✓";
+      color: var(--accent);
+      font-weight: 800;
+      margin-top: 1px;
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: 0.94fr 1.06fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .quote,
+    .audience-card {
+      padding: 28px;
+    }
+
+    .quote strong {
+      display: block;
+      font-size: 2.3rem;
+      line-height: 1;
+      letter-spacing: -0.05em;
+      margin-bottom: 10px;
+    }
+
+    .step-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .step {
+      padding: 22px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .step-number {
+      display: inline-grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--text);
+      color: white;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+
+    .band {
+      padding: 24px 0;
+    }
+
+    .band-wrap {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .mini-card {
+      padding: 18px 20px;
+      border-radius: 20px;
+      background: linear-gradient(180deg, #ffffff 0%, #f6f9fc 100%);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+    }
+
+    .mini-card strong {
+      display: block;
+      margin-bottom: 7px;
+      letter-spacing: -0.02em;
+    }
+
+    .mini-card span {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .cta {
+      padding: 44px 0 80px;
+    }
+
+    .cta-box {
+      padding: 34px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 20px;
+      align-items: center;
+      background: linear-gradient(135deg, rgba(31, 111, 235, 0.08), rgba(15, 157, 138, 0.08));
+    }
+
+    .cta-box h2 {
+      margin: 0 0 10px;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      letter-spacing: -0.04em;
+      line-height: 1.08;
+    }
+
+    .footer {
+      padding: 0 0 44px;
+    }
+
+    .footer-wrap {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      align-items: center;
+      padding-top: 22px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .footer-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text);
+      font-weight: 700;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 1080px) {
+      .hero-grid,
+      .split,
+      .cta-box,
+      .feature-grid,
+      .step-grid,
+      .band-wrap {
+        grid-template-columns: 1fr;
+      }
+
+      .hero h1 {
+        max-width: none;
+      }
+
+      .cta-box {
+        text-align: left;
+      }
+    }
+
+    @media (max-width: 820px) {
+      .nav {
+        flex-wrap: wrap;
+        padding: 12px 0;
+      }
+
+      .nav-links {
+        order: 3;
+        width: 100%;
+        justify-content: space-between;
+        gap: 12px;
+        overflow-x: auto;
+        padding-bottom: 4px;
+      }
+
+      .hero {
+        padding-top: 48px;
+      }
+
+      .hero-points,
+      .stat-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .floating-card {
+        position: static;
+        width: 100%;
+        margin-top: 16px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .container {
+        width: min(100% - 20px, var(--max));
+      }
+
+      .hero h1 {
+        font-size: 2.25rem;
+      }
+
+      .section-head h2,
+      .cta-box h2 {
+        font-size: 1.85rem;
+      }
+
+      .feature-card,
+      .quote,
+      .audience-card,
+      .step,
+      .cta-box,
+      .mini-card,
+      .screen {
+        border-radius: 20px;
+      }
+    }
+  </style>
 </head>
 <body>
-    <h1>Odontiv</h1>
-    <p class="tagline">Dental inventory and procedure management for practices and clinics.</p>
-    
-    <p>Odontiv helps dental practices track supplies, manage procedures, and monitor expenses—all in one app built for dentists.</p>
-    
-    <h2>Inventory Management</h2>
-    <ul>
-        <li>Track dental supplies by category: Restorative, Preventive, Endodontic, Periodontic, Prosthodontic, Oral Surgery, Laboratory, Pharmacy, and more</li>
-        <li>Set minimum stock levels and get low-stock alerts</li>
-        <li>See real-time inventory value and usage</li>
-        <li>Use dental-specific units (syringes, tubes, boxes, pieces)</li>
-    </ul>
-    
-    <h2>Procedure Tracking</h2>
-    <ul>
-        <li>Record procedures with patient name, procedure codes, and category</li>
-        <li>Add materials from your inventory and log quantity used</li>
-        <li>Track time spent and billed amount for each procedure</li>
-        <li>Inventory automatically updates when you save a procedure</li>
-    </ul>
-    
-    <h2>Expenses & Analytics</h2>
-    <ul>
-        <li>Real-time total expense updates as you add, edit, or use items</li>
-        <li>Category breakdown of inventory value</li>
-        <li>Usage history and cost tracking over time</li>
-    </ul>
-    
-    <h2>More Features</h2>
-    <ul>
-        <li>Supply order list to plan restocking</li>
-        <li>Receipt scanning and PDF saving</li>
-        <li>Statistics and expense insights</li>
-    </ul>
-    
-    <div class="support-box">
-        <p style="margin-bottom: 8px;">Need help or have questions?</p>
-        <p><a href="https://adityadave2008.github.io/Odontiv-support/">Go to Odontiv Support →</a></p>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="#top" aria-label="Odontiv home">
+        <span class="brand-mark">O</span>
+        <span>Odontiv</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#features">Features</a>
+        <a href="#workflow">How it works</a>
+        <a href="#why">Why Odontiv</a>
+        <a href="#support">Support</a>
+      </nav>
+
+      <a class="nav-cta" href="#support">Get support</a>
     </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="reveal">
+          <div class="eyebrow">Built for modern dental practices</div>
+          <h1>Run inventory, procedures, and costs from one app.</h1>
+          <p>
+            Odontiv helps dental clinics track supplies, record procedures, manage spending, create supply orders, and keep better control over daily operations.
+          </p>
+
+          <div class="hero-actions">
+            <a class="button" href="#support">Open support</a>
+            <a class="button-secondary" href="#features">See features</a>
+          </div>
+
+          <div class="hero-points">
+            <div class="hero-point">
+              <strong>Low-stock alerts</strong>
+              <span>Set minimum levels and catch shortages before they slow your team down.</span>
+            </div>
+            <div class="hero-point">
+              <strong>Procedure logging</strong>
+              <span>Track patient procedures, materials used, time spent, and billed amount.</span>
+            </div>
+            <div class="hero-point">
+              <strong>Expense visibility</strong>
+              <span>Watch inventory value, usage, and cost history update in real time.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="app-preview reveal" aria-label="Odontiv app preview">
+          <div class="screen">
+            <div class="screen-top">
+              <div class="screen-title">Odontiv Dashboard</div>
+              <div class="pill">Live practice data</div>
+            </div>
+
+            <div class="stat-grid">
+              <div class="stat-card">
+                <small>Total inventory value</small>
+                <strong>$18,420</strong>
+              </div>
+              <div class="stat-card">
+                <small>Low-stock items</small>
+                <strong>12</strong>
+              </div>
+              <div class="stat-card">
+                <small>Procedures logged</small>
+                <strong>248</strong>
+              </div>
+              <div class="stat-card">
+                <small>Expenses tracked</small>
+                <strong>$6,930</strong>
+              </div>
+            </div>
+
+            <div class="usage-list">
+              <div class="usage-item">
+                <div>
+                  Composite Filling
+                  <small>2 syringes used • 35 min • Code D2392</small>
+                </div>
+                <span>$220 billed</span>
+              </div>
+              <div class="usage-item">
+                <div>
+                  Root Canal
+                  <small>1 file set • 1 tube • 85 min • Code D3310</small>
+                </div>
+                <span>$980 billed</span>
+              </div>
+              <div class="usage-item">
+                <div>
+                  Prophy Visit
+                  <small>1 paste cup • 1 fluoride unit • 30 min</small>
+                </div>
+                <span>$145 billed</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="floating-card">
+            <small>Inventory update</small>
+            <strong>Stock adjusted automatically</strong>
+            Save a procedure. Odontiv deducts the materials used and updates your totals right away.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>Everything your practice needs to track supplies and procedures.</h2>
+          <p>
+            Odontiv keeps inventory, procedure records, spending, and restocking connected. Your team gets one clear system instead of scattered spreadsheets and manual counts.
+          </p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-card reveal">
+            <div class="icon">📦</div>
+            <h3>Inventory management</h3>
+            <p>Track dental supplies across the categories your practice uses every day.</p>
+            <ul class="feature-list">
+              <li>Organize items under Restorative, Preventive, Endodontic, Periodontic, Prosthodontic, Oral Surgery, Laboratory, Pharmacy, and more</li>
+              <li>Use practical units like syringes, tubes, boxes, and pieces</li>
+              <li>Set minimum stock thresholds and receive low-stock alerts</li>
+              <li>View inventory value and item usage in real time</li>
+            </ul>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="icon">🦷</div>
+            <h3>Procedure tracking</h3>
+            <p>Log what was done, who it was for, what was used, and what was billed.</p>
+            <ul class="feature-list">
+              <li>Record patient name, procedure code, and procedure category</li>
+              <li>Select materials from inventory and enter the quantity used</li>
+              <li>Capture time spent in minutes and billed amount</li>
+              <li>Use a simple form without pre-filled placeholders</li>
+            </ul>
+          </article>
+
+          <article class="feature-card reveal">
+            <div class="icon">📊</div>
+            <h3>Expenses and analytics</h3>
+            <p>See where money and materials go as soon as you add, edit, or use items.</p>
+            <ul class="feature-list">
+              <li>Get real-time expense totals</li>
+              <li>Review category breakdowns for inventory and usage</li>
+              <li>Track cost and usage history over time</li>
+              <li>Improve purchasing decisions with better visibility</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="container band-wrap">
+        <div class="mini-card reveal">
+          <strong>Supply orders</strong>
+          <span>Create supply orders from low-stock items and plan restocking directly from inventory.</span>
+        </div>
+        <div class="mini-card reveal">
+          <strong>Receipt scanning</strong>
+          <span>Scan receipts and save them as PDFs for clean records and expense tracking.</span>
+        </div>
+        <div class="mini-card reveal">
+          <strong>Built for dental teams</strong>
+          <span>Made for clinics and offices that need better inventory control and billing visibility.</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="workflow">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2>Simple workflow. Clean records. Better control.</h2>
+          <p>
+            Odontiv fits into the flow of your practice. Add inventory. Record procedures. Track costs. Reorder on time.
+          </p>
+        </div>
+
+        <div class="step-grid">
+          <article class="step reveal">
+            <div class="step-number">1</div>
+            <h3>Add your inventory</h3>
+            <p>Set up supplies by category, unit type, stock count, and minimum level.</p>
+          </article>
+          <article class="step reveal">
+            <div class="step-number">2</div>
+            <h3>Log procedures</h3>
+            <p>Record patient details, procedure code, time spent, billed amount, and materials used.</p>
+          </article>
+          <article class="step reveal">
+            <div class="step-number">3</div>
+            <h3>Update stock automatically</h3>
+            <p>Odontiv deducts inventory as soon as a procedure is saved.</p>
+          </article>
+          <article class="step reveal">
+            <div class="step-number">4</div>
+            <h3>Review costs and reorder</h3>
+            <p>Monitor usage, spot low-stock items, and build supply orders before shortages happen.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="why">
+      <div class="container split">
+        <aside class="quote reveal">
+          <strong>Less manual work. More visibility.</strong>
+          <p>
+            Dental teams need fast access to supply data and procedure records. Odontiv keeps both connected so your practice spends less time updating spreadsheets and more time staying organized.
+          </p>
+        </aside>
+
+        <div class="audience-card reveal">
+          <h3>Why practices choose Odontiv</h3>
+          <ul class="feature-list">
+            <li>Track supplies by dental-specific categories instead of generic inventory labels</li>
+            <li>Connect procedure documentation to real material usage</li>
+            <li>See expense impact as inventory changes</li>
+            <li>Reduce missed restocking with low-stock alerts and supply order planning</li>
+            <li>Keep receipt records organized with PDF scans</li>
+            <li>Give your team one place for inventory, procedure logs, and cost tracking</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta" id="support">
+      <div class="container">
+        <div class="cta-box reveal">
+          <div>
+            <h2>Start managing your dental inventory and procedures with more clarity.</h2>
+            <p>
+              Use Odontiv to keep supplies organized, reduce stock issues, and track how procedures affect costs across your practice.
+            </p>
+          </div>
+          <div>
+            <a class="button" href="https://adityadave2008.github.io/Odontiv-support/" target="_blank" rel="noopener noreferrer">Open support page</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-wrap">
+      <div>
+        <strong>Odontiv</strong><br />
+        Dental Inventory &amp; Procedure Management
+      </div>
+      <a class="footer-link" href="https://adityadave2008.github.io/Odontiv-support/" target="_blank" rel="noopener noreferrer">Support ↗</a>
+    </div>
+  </footer>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+  </script>
 </body>
 </html>
